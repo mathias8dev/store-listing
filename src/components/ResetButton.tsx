@@ -21,11 +21,11 @@ export default function ResetButton() {
     <button
       onClick={handleClick}
       className={`
-        px-4 py-3.5 rounded-xl font-semibold text-sm transition-all duration-200 cursor-pointer border-2
+        px-4 py-3 rounded-xl text-[13px] font-semibold transition-all duration-200 cursor-pointer border
         ${
           confirming
-            ? "border-red-300 bg-red-50 text-red-600 hover:bg-red-100"
-            : "border-gray-200 bg-white text-gray-500 hover:border-gray-300 hover:text-gray-700"
+            ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]"
+            : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:border-[var(--field-border)]"
         }
       `}
     >

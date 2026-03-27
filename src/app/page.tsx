@@ -7,18 +7,19 @@ import ScreenshotUploader from "@/components/ScreenshotUploader";
 import Preview from "@/components/Preview";
 import ExportButton from "@/components/ExportButton";
 import ResetButton from "@/components/ResetButton";
+import ProgressBar from "@/components/ProgressBar";
 
 export default function Home() {
   return (
     <ListingProvider>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/30">
+      <div className="min-h-screen grain">
         {/* Header */}
-        <header className="border-b border-gray-200/80 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+        <header className="border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md sticky top-0 z-50">
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-lg bg-[var(--foreground)] flex items-center justify-center">
                 <svg
-                  className="w-4 h-4 text-white"
+                  className="w-3.5 h-3.5 text-white"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -31,7 +32,7 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <h1 className="text-lg font-bold text-gray-900 tracking-tight">
+              <h1 className="text-[15px] font-semibold text-[var(--text-primary)] tracking-[-0.01em]">
                 Store Listing
               </h1>
             </div>
@@ -39,14 +40,23 @@ export default function Home() {
           </div>
         </header>
 
+        {/* Progress */}
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-6 pb-1">
+          <ProgressBar />
+        </div>
+
         {/* Main content */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <main className="max-w-[1360px] mx-auto px-5 sm:px-8 py-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left: Editor */}
-            <div className="lg:col-span-3 space-y-8">
-              <TextFields />
-              <ScreenshotUploader />
-              <div className="flex gap-3">
+            <div className="lg:col-span-7 space-y-6 stagger">
+              <div className="animate-fade-in-up">
+                <TextFields />
+              </div>
+              <div className="animate-fade-in-up">
+                <ScreenshotUploader />
+              </div>
+              <div className="flex gap-3 animate-fade-in-up">
                 <div className="flex-1">
                   <ExportButton />
                 </div>
@@ -55,8 +65,8 @@ export default function Home() {
             </div>
 
             {/* Right: Preview */}
-            <div className="lg:col-span-2">
-              <div className="sticky top-24">
+            <div className="lg:col-span-5">
+              <div className="sticky top-20 animate-fade-in-up" style={{ animationDelay: "200ms" }}>
                 <Preview />
               </div>
             </div>
@@ -64,13 +74,13 @@ export default function Home() {
         </main>
 
         {/* Footer */}
-        <footer className="mt-auto border-t border-gray-200/60 bg-white/50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-            <p className="text-xs text-gray-400">
+        <footer className="mt-auto border-t border-[var(--border)]">
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+            <p className="text-[11px] text-[var(--text-tertiary)] tracking-wide uppercase">
               Store Listing Generator
             </p>
-            <p className="text-xs text-gray-400">
-              Export listings in App Store Connect & Google Play Console format
+            <p className="text-[11px] text-[var(--text-tertiary)]">
+              App Store Connect & Google Play Console format
             </p>
           </div>
         </footer>

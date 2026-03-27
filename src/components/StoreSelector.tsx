@@ -3,9 +3,9 @@
 import { useListing } from "@/context/ListingContext";
 import { StoreType } from "@/types";
 
-const stores: { type: StoreType; label: string; icon: string }[] = [
-  { type: "ios", label: "App Store", icon: "apple" },
-  { type: "android", label: "Google Play", icon: "android" },
+const stores: { type: StoreType; label: string }[] = [
+  { type: "ios", label: "App Store" },
+  { type: "android", label: "Google Play" },
 ];
 
 function AppleIcon({ className }: { className?: string }) {
@@ -28,7 +28,7 @@ export default function StoreSelector() {
   const { data, setStoreType } = useListing();
 
   return (
-    <div className="flex gap-3">
+    <div className="flex bg-[var(--field-bg)] border border-[var(--border)] rounded-lg p-0.5">
       {stores.map((store) => {
         const active = data.storeType === store.type;
         return (
@@ -36,21 +36,32 @@ export default function StoreSelector() {
             key={store.type}
             onClick={() => setStoreType(store.type)}
             className={`
-              flex items-center gap-2.5 px-5 py-3 rounded-xl font-semibold text-sm
-              transition-all duration-200 cursor-pointer border-2
+              relative flex items-center gap-2 px-3.5 py-1.5 rounded-md text-[13px] font-medium
+              transition-all duration-200 cursor-pointer
               ${
                 active
-                  ? "bg-white text-gray-900 border-indigo-500 shadow-lg shadow-indigo-500/20"
-                  : "bg-white/60 text-gray-500 border-gray-200 hover:border-gray-300 hover:bg-white/80"
+                  ? "bg-[var(--surface)] text-[var(--text-primary)] shadow-sm"
+                  : "text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]"
               }
             `}
           >
-            {store.icon === "apple" ? (
-              <AppleIcon className="w-5 h-5" />
+            {store.type === "ios" ? (
+              <AppleIcon className="w-3.5 h-3.5" />
             ) : (
-              <AndroidIcon className="w-5 h-5" />
+              <AndroidIcon className="w-3.5 h-3.5" />
             )}
             {store.label}
+            {active && (
+              <span
+                className="w-1.5 h-1.5 rounded-full animate-subtle-pulse"
+                style={{
+                  backgroundColor:
+                    store.type === "ios"
+                      ? "var(--ios-accent)"
+                      : "var(--android-accent)",
+                }}
+              />
+            )}
           </button>
         );
       })}
